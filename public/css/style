@@ -1,0 +1,75 @@
+
+/* ===== css/style.css =====
+   ألوان الشعار: فيروزي #22e8dc / أرجواني #bd1ef0 / بنفسجي #7c3aed
+   لتغيير الهوية عدّل متغيرات :root فقط. */
+:root{--teal:#22e8dc;--mag:#bd1ef0;--deep:#4b1fa8;--vio:#7c3aed;--ink:#1d1136;--bg:#fbf9ff;--card:#fff;--line:#e4dbfa;--mute:#6a5d86;--hd:#fff;--err:#c0262d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#f3edff;--bg:#130c24;--card:#1e1535;--line:#37295c;--mute:#b9abdc;--hd:#130c24;--vio:#b9a0ff;--err:#ff8a90}}
+:root[data-theme=dark]{--ink:#f3edff;--bg:#130c24;--card:#1e1535;--line:#37295c;--mute:#b9abdc;--hd:#130c24;--vio:#b9a0ff;--err:#ff8a90}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,"Segoe UI",Tahoma,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:40}
+[hidden]{display:none!important}
+a{color:var(--vio)}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.3;margin:.3em 0}h2{margin:30px 0 12px}
+.wrap{width:min(1100px,100%);margin:0 auto;padding:20px 16px}.narrow{width:min(640px,100%)}
+/* الشريط العلوي الثابت */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 16px;background:var(--hd);border-bottom:4px solid var(--teal)}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
+.brand img{height:44px;width:auto;background:#fff;border-radius:12px;padding:3px}
+.links{display:flex;gap:4px;overflow-x:auto;order:3;flex:1 1 100%}
+.links a{padding:6px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.links a.on{background:var(--mag);color:#fff}
+.cartb{padding:6px 14px;border-radius:999px;background:var(--teal);color:#1d1136;font-weight:800;text-decoration:none}
+@media(min-width:760px){.links{order:0;flex:0 1 auto}}
+/* الرئيسية: حلقات سميكة مستوحاة من شكل الشعار */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--deep);padding:48px 0}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:38px solid}
+.hero::before{width:300px;height:300px;left:-90px;bottom:-150px;border-color:rgba(34,232,220,.4)}
+.hero::after{width:200px;height:200px;left:70px;bottom:-130px;border-color:rgba(189,30,240,.7)}
+.hero .wrap{position:relative;z-index:1}
+.hero p{max-width:34em;margin:0 0 18px;font-size:1.1rem}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.cat{display:flex;flex-direction:column;align-items:center;padding:20px 10px;border-radius:26px 4px 26px 4px;color:#fff;background:var(--deep);font-weight:800;text-decoration:none}
+.cat:nth-child(2){background:var(--mag)}.cat:nth-child(3){background:var(--teal);color:#1d1136}
+.cat span{font-size:2.4rem}
+/* المنتجات */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{display:block;overflow:hidden;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:26px 4px 26px 4px}
+.card img,.pd img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pd img{border-radius:26px 4px 26px 4px}
+.cb{padding:10px 14px}.cb h3{margin:4px 0;font-size:1rem}
+.tag{display:inline-block;padding:0 10px;border-radius:999px;background:var(--teal);color:#1d1136;font-size:.75rem;font-weight:600}
+.pr b{color:var(--vio)}.pr s{color:var(--mute);font-size:.85rem}.lg b{font-size:1.5rem}
+.pd{display:grid;gap:24px}
+@media(min-width:760px){.pd{grid-template-columns:1fr 1fr}}
+/* الأزرار والحقول */
+.btn{display:inline-block;margin:4px 0;padding:11px 24px;border:0;border-radius:999px;background:var(--mag);color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--teal);color:#1d1136}
+.btn.line{background:transparent;color:var(--vio);border:2px solid var(--vio)}
+.btn.sm{padding:3px 14px;font-size:.9rem}
+.btn.wa{display:block;width:100%;margin-top:14px;padding:16px;background:#0b7a3e;color:#fff;font-size:1.25rem;text-align:center}
+.btn:focus-visible,.chip:focus-visible,.in:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;padding:4px;border-radius:14px}
+.chips.need{outline:2px solid var(--err)}
+.chip{display:inline-block;padding:6px 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.chip.on{background:var(--mag);border-color:var(--mag);color:#fff}
+label{display:block;font-weight:600}
+.in{width:100%;margin:4px 0 12px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--err);font-weight:700}
+.note{padding:8px 12px;border:1px dashed var(--vio);border-radius:12px;background:var(--card)}
+/* السلة والطلب */
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.row small{display:block;color:var(--mute)}
+.tot{margin:12px 0;font-size:1.2rem;font-weight:800}
+.ok{padding:18px;background:var(--card);border:3px solid var(--teal);border-radius:26px 4px 26px 4px}
+.thx{padding:12px;background:var(--bg);border-inline-start:6px solid var(--mag);border-radius:12px;font-weight:700}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+blockquote{margin:0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+blockquote p{margin:4px 0}
+.logoBox{display:inline-block;padding:10px;background:#fff;border-radius:18px}
+footer{margin-top:30px;padding:22px 16px;text-align:center;color:#fff;background:var(--deep)}
+footer a{color:#fff}
+#toast{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:max-content;max-width:90%;margin:auto;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;opacity:0;pointer-events:none;z-index:50}
+#toast.show{opacity:1}
